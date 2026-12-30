@@ -77,52 +77,69 @@
   </section>
 
   <section id="skills" class="wrap">
-    <p class="eyebrow">Toolkit</p>
-    <h2>Skills</h2>
-    <div class="grid">
-      <article class="tilt"><h3>Analytics &amp; BI</h3><ul class="chips"><li>Power BI</li><li>Excel</li><li>SQL</li><li>Dashboard development</li><li>Data visualization</li></ul></article>
-      <article class="tilt"><h3>Python &amp; ML</h3><ul class="chips"><li>Pandas</li><li>NumPy</li><li>Scikit-learn</li><li>Matplotlib</li><li>Seaborn</li></ul></article>
-      <article class="tilt"><h3>Methods</h3><ul class="chips"><li>Data cleaning</li><li>EDA</li><li>Predictive modeling</li><li>Statistical analysis</li><li>Sentiment analysis</li><li>Time-series forecasting</li></ul></article>
-      <article class="tilt"><h3>Development</h3><ul class="chips"><li>Python</li><li>HTML</li><li>CSS</li><li>React</li><li>React Native</li><li>Node.js</li><li>Django</li><li>Flutter</li><li>MongoDB</li><li>PostgreSQL</li><li>API integration</li></ul></article>
+    <div class="head">
+      <p class="eyebrow">Toolkit</p>
+      <h2>Skills</h2>
+      <p class="sub">Drag the globe to turn it.</p>
+    </div>
+    <div id="sphere" aria-hidden="true"></div>
+    <div class="legend" aria-hidden="true"></div>
+    <div id="skill-lists" class="sr-only">
+      <ul data-group="Analytics &amp; BI" data-color="#35e0c2"><li>Power BI</li><li>Excel</li><li>SQL</li><li>Dashboards</li><li>Data visualization</li></ul>
+      <ul data-group="Python &amp; ML" data-color="#ffd23f"><li>Python</li><li>Pandas</li><li>NumPy</li><li>Scikit-learn</li><li>Matplotlib</li><li>Seaborn</li></ul>
+      <ul data-group="Methods" data-color="#ff7a9a"><li>Data cleaning</li><li>EDA</li><li>Predictive modeling</li><li>Statistical analysis</li><li>Sentiment analysis</li><li>Forecasting</li></ul>
+      <ul data-group="Development" data-color="#8fa8ff"><li>HTML</li><li>CSS</li><li>React</li><li>React Native</li><li>Node.js</li><li>Django</li><li>Flutter</li><li>MongoDB</li><li>PostgreSQL</li><li>API integration</li></ul>
     </div>
   </section>
 
   <section id="experience" class="wrap">
-    <p class="eyebrow">Career</p>
-    <h2>Experience &amp; Education</h2>
-    <ol class="timeline">
-      <li>
-        <span>Present</span>
-        <h3>Mediso Healthtech LLP</h3>
-        <p>Building Opdpass, an application that gives patients a token for the clinic queue and lets them follow it live.</p>
-      </li>
-      <li>
-        <span>Full-stack development</span>
-        <h3>POMO E-commerce Application</h3>
-        <p>Managed the whole application, both frontend and backend.</p>
-      </li>
-      <li>
-        <span>Software development</span>
-        <h3>Shiva Enterprises</h3>
-        <ul>
-          <li>Built the company's portfolio website.</li>
-          <li>Worked on a school bus tracking system.</li>
-        </ul>
-      </li>
-      <li>
-        <span>2025 – 2026</span>
-        <h3>Data Analytics Intern, QSpiders Rajajinagar</h3>
-        <ul>
-          <li>Built interactive Power BI dashboards to visualize KPIs and present business insights.</li>
-          <li>Used SQL to query, transform and extract data from relational databases.</li>
-          <li>Cleaned and explored real-world datasets with Pandas and NumPy.</li>
-          <li>Developed logic-based systems and analytical reports, improving reporting accuracy and efficiency.</li>
-        </ul>
-      </li>
-      <li><span>2022 – 2026</span><h3>B.Tech, Computer Science &amp; Engineering</h3><p>Visvesvaraya Technological University, Kalaburagi</p></li>
-      <li><span>2020 – 2022</span><h3>PUC Science</h3><p>National PU College, Kalaburagi</p></li>
-      <li><span>Certification</span><h3>Cyber Security Job Simulation</h3><p>Deloitte</p></li>
-    </ol>
+    <div class="head">
+      <p class="eyebrow">Career</p>
+      <h2>Experience &amp; Education</h2>
+      <p class="sub">Drag, tap a side card or use the arrows.</p>
+    </div>
+    <div class="ring-wrap" tabindex="0" aria-label="Experience and education cards">
+      <div id="ring">
+        <article class="glass" style="--c:#14b8a6">
+          <small>Present</small><h3>Mediso Healthtech LLP</h3>
+          <p>Building Opdpass, an application that gives patients a token for the clinic queue and lets them follow it live.</p>
+        </article>
+        <article class="glass" style="--c:#ff7a3d">
+          <small>Full-stack development</small><h3>POMO E-commerce Application</h3>
+          <p>Managed the whole application, both frontend and backend.</p>
+        </article>
+        <article class="glass" style="--c:#ffd23f">
+          <small>Software development</small><h3>Shiva Enterprises</h3>
+          <p>Built the company's portfolio website and worked on a school bus tracking system.</p>
+        </article>
+        <article class="glass" style="--c:#5b7cff">
+          <small>2025 – 2026</small><h3>Data Analytics Intern, QSpiders Rajajinagar</h3>
+          <ul>
+            <li>Built Power BI dashboards to visualize KPIs and present business insights.</li>
+            <li>Used SQL to query, transform and extract data from relational databases.</li>
+            <li>Cleaned and explored real-world datasets with Pandas and NumPy.</li>
+            <li>Developed analytical reports, improving reporting accuracy and efficiency.</li>
+          </ul>
+        </article>
+        <article class="glass" style="--c:#9b6bff">
+          <small>2022 – 2026</small><h3>B.Tech, Computer Science &amp; Engineering</h3>
+          <p>Visvesvaraya Technological University, Kalaburagi</p>
+        </article>
+        <article class="glass" style="--c:#22b8e6">
+          <small>2020 – 2022</small><h3>PUC Science</h3>
+          <p>National PU College, Kalaburagi</p>
+        </article>
+        <article class="glass" style="--c:#f26d5b">
+          <small>Certification</small><h3>Cyber Security Job Simulation</h3>
+          <p>Deloitte</p>
+        </article>
+      </div>
+    </div>
+    <div class="pager ring-pager">
+      <button data-turn="-1" aria-label="Previous">←</button>
+      <span id="ring-count"></span>
+      <button data-turn="1" aria-label="Next">→</button>
+    </div>
   </section>
 
   <section id="about" class="wrap about">

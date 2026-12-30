@@ -58,6 +58,86 @@ if (!calm && matchMedia('(hover:hover)').matches) {
   });
 }
 
+/* ---------- skills globe (reads the lists in index.html) ---------- */
+{
+  const sphere = $('#sphere');
+  const tags = [];
+  document.querySelectorAll('#skill-lists ul').forEach(list => {
+    const { group, color } = list.dataset;
+    const key = el('span', '', $('.legend'));
+    el('i', '', key).style.background = color;
+    key.append(group);
+    list.querySelectorAll('li').forEach(li => tags.push([li.textContent, color]));
+  });
+  const points = tags.map(([name, color], i) => {       // spread evenly over a ball
+    const y = 1 - (i + .5) / tags.length * 2, r = Math.sqrt(1 - y * y), t = i * 2.39996;
+    const node = el('span', name, sphere);
+    node.style.color = color;
+    return { node, x: Math.cos(t) * r, y, z: Math.sin(t) * r };
+  });
+  const idle = calm ? 0 : .004;
+  let ry = 0, rx = -.25, speed = idle, held = null, seen = true;
+  sphere.onpointerdown = e => { held = [e.clientX, e.clientY]; sphere.setPointerCapture(e.pointerId); };
+  sphere.onpointermove = e => {
+    if (!held) return;
+    speed = (e.clientX - held[0]) * .005;
+    ry += speed;
+    rx -= (e.clientY - held[1]) * .004;
+    held = [e.clientX, e.clientY];
+  };
+  sphere.onpointerup = sphere.onpointercancel = () => held = null;
+  new IntersectionObserver(([e]) => seen = e.isIntersecting).observe(sphere);
+  const spin = () => {
+    requestAnimationFrame(spin);
+    if (!seen) return;
+    if (!held) { ry += speed; speed += (idle - speed) * .02; }
+    const R = Math.min(215, sphere.clientWidth * (sphere.clientWidth < 500 ? .29 : .34));   // keep tags inside on phones
+    for (const p of points) {
+      const x = p.x * Math.cos(ry) + p.z * Math.sin(ry), z = p.z * Math.cos(ry) - p.x * Math.sin(ry);
+      const y = p.y * Math.cos(rx) - z * Math.sin(rx), depth = p.y * Math.sin(rx) + z * Math.cos(rx);
+      p.node.style.transform = `translate(-50%,-50%) translate(${x * R * 1.25}px,${y * Math.max(R, 195)}px) scale(${.7 + (depth + 1) * .22})`;
+      p.node.style.opacity = .25 + (depth + 1) * .375;
+      p.node.style.zIndex = Math.round((depth + 1) * 100);
+    }
+  };
+  spin();
+}
+
+/* ---------- experience ring ---------- */
+{
+  const ring = $('#ring'), wrap = $('.ring-wrap'), cards = [...ring.children], n = cards.length;
+  let at = 0, start = null;
+  const turn = (d = 0) => {
+    at += d;
+    const R = ring.offsetWidth / 2 / Math.tan(Math.PI / n) + 40, angle = 360 / n;
+    const front = ((at % n) + n) % n;
+    ring.style.transform = `translateZ(${-R}px) rotateY(${-at * angle}deg)`;
+    cards.forEach((card, i) => {
+      const gap = Math.min(Math.abs(i - front), n - Math.abs(i - front));
+      card.style.transform = `rotateY(${i * angle}deg) translateZ(${R}px)`;
+      card.style.opacity = gap === 0 ? 1 : gap === 1 ? .55 : .15;
+    });
+    $('#ring-count').textContent = `${front + 1} / ${n}`;
+  };
+  document.querySelectorAll('[data-turn]').forEach(b => b.onclick = () => turn(+b.dataset.turn));
+  wrap.onpointerdown = e => start = e.clientX;
+  addEventListener('pointerup', e => {
+    if (start === null) return;
+    const moved = e.clientX - start;
+    start = null;
+    if (Math.abs(moved) > 40) return turn(moved < 0 ? 1 : -1);
+    const r = wrap.getBoundingClientRect(), off = e.clientX - (r.left + r.width / 2);   // tap beside the front card
+    if (wrap.contains(e.target) && Math.abs(off) > ring.offsetWidth / 2) turn(off > 0 ? 1 : -1);
+  });
+  addEventListener('pointercancel', () => start = null);
+  wrap.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') turn(1);
+    if (e.key === 'ArrowLeft') turn(-1);
+  });
+  addEventListener('resize', () => turn());
+  turn();
+}
+
 /* ---------- projects ---------- */
 let current = 0;
 let group = 'All';
